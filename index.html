@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOTVS | Hub Executivo & Dashboards (Preview)</title>
+  <title>TOTVS | Guia Interativo & Performance de Vendas</title>
   <style>
     html, body {
       margin: 0;
@@ -80,6 +80,7 @@
 
   <script type="module">
     const ROUTES = {
+      'guia': { file: './guia-interativo.js', tag: 'guia-performance-vendas' },
       'hub': { file: './hub-dashboards.js', tag: 'portal-executivo' },
       'one-page': { file: './one-page.js', tag: 'one-page-app' },
       'performance-vendas': { file: './performance-vendas.js', tag: 'sales-performance-dash' },
@@ -103,15 +104,15 @@
     };
 
     const params = new URLSearchParams(window.location.search);
-    const dashKey = params.get('dash') || 'hub';
-    const route = ROUTES[dashKey] || ROUTES['hub'];
+    const dashKey = params.get('dash') || 'guia';
+    const route = ROUTES[dashKey] || ROUTES['guia'];
     const root = document.getElementById('app-root');
 
-    if (dashKey !== 'hub') {
+    if (dashKey !== 'guia') {
       const backBtn = document.createElement('a');
-      backBtn.href = '?dash=hub';
+      backBtn.href = '?dash=guia';
       backBtn.className = 'back-to-hub-btn';
-      backBtn.innerHTML = '← Voltar ao Hub';
+      backBtn.innerHTML = '← Voltar ao Guia';
       document.body.appendChild(backBtn);
     }
 
@@ -126,7 +127,7 @@
           <div class="placeholder-box">
             <h2>Dashboard em Preparação</h2>
             <p>O arquivo <strong>${route.file.replace('./', '')}</strong> ainda não foi adicionado ao repositório.<br/>Assim que fizermos o upload dele no GitHub, esta tela abrirá automaticamente.</p>
-            <a href="?dash=hub">← Voltar para o Hub de Dashboards</a>
+            <a href="?dash=guia">← Voltar para o Guia Interativo</a>
           </div>
         `;
       });
